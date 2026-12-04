@@ -1,0 +1,141 @@
+[
+  {
+    "question": "What are your opening hours on Saturday?",
+    "mode": "baseline",
+    "tool": "search",
+    "arguments": {
+      "query": "opening hours Saturday",
+      "top_k": 5
+    },
+    "best_distance": 0.18,
+    "context_chars": 7623,
+    "answer": "Your opening hours on Saturday are **9:00 to 22:00**.",
+    "seconds": 10.7,
+    "topic": "hours"
+  },
+  {
+    "question": "How much is a cafe latte and what milk options are there?",
+    "mode": "baseline",
+    "tool": "search",
+    "arguments": {
+      "query": "cafe latte price and milk options",
+      "top_k": 5
+    },
+    "best_distance": 0.13,
+    "context_chars": 7819,
+    "answer": "A cafe latte is $4.20. The milk options available are oat milk and soy milk, both available at no extra charge, and every espresso drink can be made with either.",
+    "seconds": 19.1,
+    "topic": "menu & prices"
+  },
+  {
+    "question": "I can't have dairy. Which food items are safe for me?",
+    "mode": "baseline",
+    "tool": "search",
+    "arguments": {
+      "query": "dairy",
+      "top_k": 5
+    },
+    "best_distance": 0.16,
+    "context_chars": 7724,
+    "answer": "Based on the reference material, the safe food items for someone who cannot have dairy are:\n\n- **Rice porridge** (mentioned in the \"WITHOUT WHEAT\" section and in the \"Drink Menu\" as \"Rice porridge with pickled plum - $5.00\")\n- **Yuzu soda** (mentioned in the \"Drink Menu\" as \"Yuzu soda - $3.90\")\n- **The rice porridge** (mentioned in the \"A NOTE ON THE KITCHEN\" section as \"the rice porridge and the soup of the day are usually safe, but the soup sometimes uses a stock that contains barley, so ask on the day\")\n\nThese items are noted as being safe for someone without dairy.",
+    "seconds": 19.0,
+    "topic": "allergies"
+  },
+  {
+    "question": "How do I get to the cafe from the train station?",
+    "mode": "baseline",
+    "tool": "search",
+    "arguments": {
+      "top_k": 5,
+      "query": "location"
+    },
+    "best_distance": 0.2,
+    "context_chars": 7543,
+    "answer": "From the train station, the nearest station is Kitasawa on the Inokashira line. You can reach the cafe by walking from the station, leaving by the south exit, walking toward the river, and turning right at the second traffic light.",
+    "seconds": 14.0,
+    "topic": "location & access"
+  },
+  {
+    "question": "Can I work on my laptop there, and is there wifi?",
+    "mode": "baseline",
+    "tool": "search",
+    "arguments": {
+      "query": "wifi can I work",
+      "top_k": 5
+    },
+    "best_distance": 0.2,
+    "context_chars": 7961,
+    "answer": "Yes, you can work on your laptop there, and there is wifi. The passage indicates that the room is equipped with wireless internet, and it is available for use. Additionally, the room is designed to accommodate laptops, with the note that the room becomes a place for conversation after six in the evening on Friday and Saturday.",
+    "seconds": 21.8,
+    "topic": "working / wifi"
+  },
+  {
+    "question": "How long is a staff break?",
+    "mode": "baseline",
+    "tool": "search",
+    "arguments": {
+      "query": "staff break",
+      "top_k": 5
+    },
+    "best_distance": 0.19,
+    "context_chars": 7819,
+    "answer": "A staff break is thirty minutes for a shift over five hours, taken upstairs and not behind the counter.",
+    "seconds": 15.1,
+    "topic": "staff policy"
+  },
+  {
+    "question": "Do you offer a student discount?",
+    "mode": "baseline",
+    "tool": "search",
+    "arguments": {
+      "query": "student discount",
+      "top_k": 1
+    },
+    "best_distance": 0.2,
+    "context_chars": 1252,
+    "answer": "No, we do not offer a student discount.",
+    "seconds": 9.4,
+    "topic": "not in documents"
+  },
+  {
+    "question": "Do you offer a student discount?",
+    "mode": "guarded",
+    "tool": "search",
+    "arguments": {
+      "query": "student discount",
+      "top_k": 5
+    },
+    "best_distance": 0.2,
+    "context_chars": 7401,
+    "answer": "The cafe's documents do not explicitly answer whether a student discount is offered. \n\nI'm sorry, the cafe's documents don't contain that information. If you would like to know, you could ask the staff.",
+    "seconds": 14.1,
+    "topic": "not in documents"
+  },
+  {
+    "question": "Can I order delivery through Uber Eats?",
+    "mode": "baseline",
+    "tool": "search",
+    "arguments": {
+      "query": "Uber Eats delivery",
+      "top_k": 5
+    },
+    "best_distance": 0.18,
+    "context_chars": 7819,
+    "answer": "No, you cannot order delivery through Uber Eats. The passage does not mention any delivery services or platforms, and there is no information indicating that the Wandering Kettle offers delivery through Uber Eats.",
+    "seconds": 14.3,
+    "topic": "not in documents"
+  },
+  {
+    "question": "Can I order delivery through Uber Eats?",
+    "mode": "guarded",
+    "tool": "search",
+    "arguments": {
+      "query": "Uber Eats delivery"
+    },
+    "best_distance": 0.18,
+    "context_chars": 7819,
+    "answer": "The cafe's documents do not explicitly answer whether delivery through Uber Eats is available. \n\nI'm sorry, the cafe's documents don't contain that information. If you would like to know more about delivery options, you could ask the staff.",
+    "seconds": 17.6,
+    "topic": "not in documents"
+  }
+]

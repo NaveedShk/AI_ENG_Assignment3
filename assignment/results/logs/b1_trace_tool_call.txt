@@ -1,0 +1,279 @@
+======================================================================
+[1] initialize handshake
+======================================================================
+
+>>> client -> server
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {},
+    "clientInfo": {
+      "name": "assignment-trace-client",
+      "version": "1.0"
+    }
+  }
+}
+
+<<< server -> client
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "capabilities": {
+      "experimental": {},
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "listChanged": false,
+        "subscribe": false
+      },
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "protocolVersion": "2025-06-18",
+    "serverInfo": {
+      "name": "rag-search-server",
+      "version": ""
+    }
+  }
+}
+
+>>> client -> server
+{
+  "jsonrpc": "2.0",
+  "method": "notifications/initialized"
+}
+
+======================================================================
+[2] tools/list - discovery
+======================================================================
+
+>>> client -> server
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list"
+}
+
+<<< server -> client
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "tools": [
+      {
+        "description": "\n    Search the documents of a cafe called The Wandering Kettle.\n\n    Use this to answer questions about the menu, prices, opening hours,\n    location, wifi and... [340 more chars]",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "title": "Query",
+              "type": "string"
+            },
+            "top_k": {
+              "default": 5,
+              "title": "Top K",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object",
+          "title": "searchArguments"
+        },
+        "name": "search",
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "title": "Result",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object",
+          "title": "searchOutput"
+        }
+      },
+      {
+        "description": "\n    Search The Wandering Kettle cafe documents at the level of single sections.\n\n    Returns short, focused passages (one heading each, such as ANIMALS or NUTS... [409 more chars]",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "title": "Query",
+              "type": "string"
+            },
+            "top_k": {
+              "default": 3,
+              "title": "Top K",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object",
+          "title": "search_sectionsArguments"
+        },
+        "name": "search_sections",
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "title": "Result",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object",
+          "title": "search_sectionsOutput"
+        }
+      },
+      {
+        "description": "\n    List the names of the document files that can be searched.\n\n    Use this when the question is about what information is available,\n    not about the conten... [82 more chars]",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "title": "list_documentsArguments"
+        },
+        "name": "list_documents",
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "title": "Result",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object",
+          "title": "list_documentsOutput"
+        }
+      },
+      {
+        "description": "\n    Return one document file in full, by its exact file name.\n\n    Use this when the file name is already known, for example from\n    list_documents. To find s... [151 more chars]",
+        "inputSchema": {
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object",
+          "title": "get_documentArguments"
+        },
+        "name": "get_document",
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "title": "Result",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object",
+          "title": "get_documentOutput"
+        }
+      }
+    ]
+  }
+}
+
+   discovered tools: ['search', 'search_sections', 'list_documents', 'get_document']
+
+======================================================================
+[3] tools/call - invoke search_sections
+======================================================================
+
+>>> client -> server
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "search_sections",
+    "arguments": {
+      "query": "can I bring my dog",
+      "top_k": 2
+    }
+  }
+}
+
+<<< server -> client
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "[1] source: faq.txt | section: ANIMALS (distance: 0.17)\nANIMALS\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. ... [271 more chars]",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "result": "[1] source: faq.txt | section: ANIMALS (distance: 0.17)\nANIMALS\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. ... [271 more chars]"
+    }
+  }
+}
+
+   full text returned by the tool:
+
+   [1] source: faq.txt | section: ANIMALS (distance: 0.17)
+   ANIMALS
+   Dogs are welcome on the small terrace at the top of the stairs, but not
+   inside the room itself. There is a water bowl by the terrace door. Assistance
+   animals are welcome anywhere.
+   
+   [2] source: faq.txt | section: CHILDREN (distance: 0.21)
+   CHILDREN
+   Very welcome. We have two high chairs and a box of wooden blocks under the
+   book shelf. We do not have a changing table.
+   
+
+======================================================================
+[4] tools/call with a tool that does not exist
+======================================================================
+
+>>> client -> server
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tools/call",
+  "params": {
+    "name": "book_table",
+    "arguments": {
+      "people": 2
+    }
+  }
+}
+
+<<< server -> client
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "text": "Unknown tool: book_table",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  }
+}
+
+saved sanitised trace -> <project>\assignment\results\part_b_mcp_trace.json

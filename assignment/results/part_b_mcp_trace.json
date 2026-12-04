@@ -1,0 +1,257 @@
+[
+  {
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "assignment-trace-client",
+          "version": "1.0"
+        }
+      }
+    }
+  },
+  {
+    "direction": "server -> client",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": false,
+            "subscribe": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "rag-search-server",
+          "version": ""
+        }
+      }
+    }
+  },
+  {
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "direction": "server -> client",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "tools": [
+          {
+            "description": "\n    Search the documents of a cafe called The Wandering Kettle.\n\n    Use this to answer questions about the menu, prices, opening hours,\n    location, wifi and power sockets, allergies and dietary options, the\n    staff handbook, and the history of the shop.\n\n    Args:\n        query: What to search... [200 more chars]",
+            "inputSchema": {
+              "properties": {
+                "query": {
+                  "title": "Query",
+                  "type": "string"
+                },
+                "top_k": {
+                  "default": 5,
+                  "title": "Top K",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object",
+              "title": "searchArguments"
+            },
+            "name": "search",
+            "outputSchema": {
+              "properties": {
+                "result": {
+                  "title": "Result",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "type": "object",
+              "title": "searchOutput"
+            }
+          },
+          {
+            "description": "\n    Search The Wandering Kettle cafe documents at the level of single sections.\n\n    Returns short, focused passages (one heading each, such as ANIMALS or NUTS)\n    instead of whole files. Prefer this over search for specific questions\n    about the menu, prices, hours, pets, seating, allergies or ... [269 more chars]",
+            "inputSchema": {
+              "properties": {
+                "query": {
+                  "title": "Query",
+                  "type": "string"
+                },
+                "top_k": {
+                  "default": 3,
+                  "title": "Top K",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object",
+              "title": "search_sectionsArguments"
+            },
+            "name": "search_sections",
+            "outputSchema": {
+              "properties": {
+                "result": {
+                  "title": "Result",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "type": "object",
+              "title": "search_sectionsOutput"
+            }
+          },
+          {
+            "description": "\n    List the names of the document files that can be searched.\n\n    Use this when the question is about what information is available,\n    not about the contents of the cafe documents.\n\n    Returns:\n        The file names, one per line.\n    ",
+            "inputSchema": {
+              "properties": {},
+              "type": "object",
+              "title": "list_documentsArguments"
+            },
+            "name": "list_documents",
+            "outputSchema": {
+              "properties": {
+                "result": {
+                  "title": "Result",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "type": "object",
+              "title": "list_documentsOutput"
+            }
+          },
+          {
+            "description": "\n    Return one document file in full, by its exact file name.\n\n    Use this when the file name is already known, for example from\n    list_documents. To find something by meaning, use search instead.\n\n    Args:\n        name: The file name, e.g. \"faq.txt\"\n\n    Returns:\n        The whole text of that... [11 more chars]",
+            "inputSchema": {
+              "properties": {
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object",
+              "title": "get_documentArguments"
+            },
+            "name": "get_document",
+            "outputSchema": {
+              "properties": {
+                "result": {
+                  "title": "Result",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "type": "object",
+              "title": "get_documentOutput"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_sections",
+        "arguments": {
+          "query": "can I bring my dog",
+          "top_k": 2
+        }
+      }
+    }
+  },
+  {
+    "direction": "server -> client",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "text": "[1] source: faq.txt | section: ANIMALS (distance: 0.17)\nANIMALS\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. There is a water bowl by the terrace door. Assistance\nanimals are welcome anywhere.\n\n[2] source: faq.txt | section: CHILDREN (distance: 0.21... [131 more chars]",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "result": "[1] source: faq.txt | section: ANIMALS (distance: 0.17)\nANIMALS\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. There is a water bowl by the terrace door. Assistance\nanimals are welcome anywhere.\n\n[2] source: faq.txt | section: CHILDREN (distance: 0.21... [131 more chars]"
+        }
+      }
+    }
+  },
+  {
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "book_table",
+        "arguments": {
+          "people": 2
+        }
+      }
+    }
+  },
+  {
+    "direction": "server -> client",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "text": "Unknown tool: book_table",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    }
+  }
+]
