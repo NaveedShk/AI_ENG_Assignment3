@@ -11,11 +11,10 @@ A question-answering assistant for **The Wandering Kettle**, a fictional café, 
 | C | **LLM + RAG**: the LLM picks an MCP tool, the app runs it, the LLM answers from the context; missing-information safeguard | `steps/04_rag.py`, `src/client/main.py`, `assignment/part_c/*` |
 | D | **Iterative ReAct agent**, a hand-written loop with safeguards and traces | `assignment/part_d/react_agent.py`, `assignment/part_d/test_react_agent.py` |
 
-The report is in [`report/`](report/), the video walkthrough script in [`report/video_demo_script.md`](report/video_demo_script.md),
-and every run's saved output in [`assignment/results/`](assignment/results/).
+The report is in [`report/`](report/) (DOCX and PDF), and every run's saved output is in [`assignment/results/`](assignment/results/).
 
-Built on the starter project **[t-ishii66/mcp-rag-from-scratch](https://github.com/t-ishii66/mcp-rag-from-scratch)**
-(its original README is kept at [`docs/STARTER_README.md`](docs/STARTER_README.md)).
+Built on the starter project **[t-ishii66/mcp-rag-from-scratch](https://github.com/t-ishii66/mcp-rag-from-scratch)**;
+its step-by-step tutorial lives in that repository.
 
 ---
 
