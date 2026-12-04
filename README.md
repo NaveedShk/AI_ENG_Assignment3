@@ -1,5 +1,7 @@
 # AI Engineering – Assignment 3: Knowledge Assistant Bot (MCP • RAG • ReAct)
 
+**Sheikh Naveed Azeemi · 23K-0003**
+
 A question-answering assistant for **The Wandering Kettle**, a fictional café, built in four parts:
 
 | Part | What | Main files |
